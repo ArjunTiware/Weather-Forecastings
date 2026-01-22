@@ -1,0 +1,124 @@
+{
+  "design_system": {
+    "typography": {
+      "font_family": {
+        "heading": "Outfit, sans-serif",
+        "body": "Plus Jakarta Sans, sans-serif"
+      },
+      "scale": {
+        "hero": "text-6xl md:text-8xl font-bold tracking-tighter",
+        "h1": "text-4xl md:text-5xl font-bold tracking-tight",
+        "h2": "text-3xl font-semibold tracking-tight",
+        "h3": "text-2xl font-semibold",
+        "body_lg": "text-lg font-medium",
+        "body": "text-base font-normal",
+        "caption": "text-sm text-white/60"
+      }
+    },
+    "colors": {
+      "palette": {
+        "glass": {
+          "background": "rgba(255, 255, 255, 0.1)",
+          "border": "rgba(255, 255, 255, 0.15)",
+          "text_primary": "#FFFFFF",
+          "text_secondary": "rgba(255, 255, 255, 0.7)",
+          "text_muted": "rgba(255, 255, 255, 0.5)"
+        },
+        "weather_accents": {
+          "sunny": "#FDB813",
+          "rainy": "#4A90E2",
+          "snowy": "#E0F7FA",
+          "night": "#1A237E"
+        }
+      },
+      "tailwind_config": {
+        "extend": {
+          "colors": {
+            "glass-bg": "rgba(255, 255, 255, 0.1)",
+            "glass-border": "rgba(255, 255, 255, 0.15)",
+            "glass-text": "#FFFFFF",
+            "glass-text-secondary": "rgba(255, 255, 255, 0.7)"
+          },
+          "backdropBlur": {
+            "xs": "2px",
+            "xl": "24px"
+          }
+        }
+      }
+    },
+    "layout": {
+      "spacing": {
+        "container_padding": "p-4 md:p-8 lg:p-12",
+        "section_gap": "gap-8 md:gap-12",
+        "card_padding": "p-6"
+      },
+      "grid": {
+        "dashboard": "grid grid-cols-1 lg:grid-cols-12 gap-6",
+        "bento_hero": "col-span-1 lg:col-span-8",
+        "bento_sidebar": "col-span-1 lg:col-span-4"
+      },
+      "radius": {
+        "card": "rounded-3xl",
+        "button": "rounded-full"
+      }
+    },
+    "components": {
+      "WeatherCard": {
+        "style": "bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl shadow-lg overflow-hidden transition-all duration-300 hover:bg-white/15",
+        "props": {
+          "padding": "p-6",
+          "text_color": "text-white"
+        }
+      },
+      "SearchBar": {
+        "style": "bg-black/20 backdrop-blur-md border border-white/10 rounded-full px-6 py-3 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/30 w-full max-w-md mx-auto shadow-lg"
+      },
+      "Button": {
+        "primary": "bg-white text-black hover:bg-white/90 rounded-full px-6 py-2 font-medium transition-colors",
+        "glass": "bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-full px-6 py-2 font-medium backdrop-blur-md transition-all"
+      }
+    },
+    "assets": {
+      "icons": "lucide-react",
+      "backgrounds": {
+        "sunny": "https://images.pexels.com/photos/33683959/pexels-photo-33683959.jpeg",
+        "rainy": "https://images.pexels.com/photos/11099732/pexels-photo-11099732.jpeg",
+        "cloudy": "https://images.pexels.com/photos/11099732/pexels-photo-11099732.jpeg",
+        "snowy": "https://images.pexels.com/photos/1571442/pexels-photo-1571442.jpeg",
+        "foggy": "https://images.pexels.com/photos/1292115/pexels-photo-1292115.jpeg",
+        "clear_night": "https://images.pexels.com/photos/3222255/pexels-photo-3222255.jpeg",
+        "default": "https://images.pexels.com/photos/33683959/pexels-photo-33683959.jpeg"
+      }
+    },
+    "motion": {
+      "library": "framer-motion",
+      "transitions": {
+        "default": { "duration": 0.3, "ease": "easeOut" },
+        "spring": { "type": "spring", "stiffness": 300, "damping": 30 }
+      },
+      "animations": {
+        "fadeIn": { "initial": { "opacity": 0 }, "animate": { "opacity": 1 } },
+        "slideUp": { "initial": { "y": 20, "opacity": 0 }, "animate": { "y": 0, "opacity": 1 } }
+      }
+    }
+  },
+  "instructions_to_main_agent": [
+    "1. SETUP: Install 'lucide-react', 'recharts', 'framer-motion', 'date-fns', 'clsx', 'tailwind-merge'.",
+    "2. FONTS: Add 'Outfit' and 'Plus Jakarta Sans' via Google Fonts in index.html or CSS.",
+    "3. THEME: Implement a 'WeatherLayout' wrapper that changes the background image based on the current weather condition using the URLs provided.",
+    "4. GLASSMORPHISM: Use the 'WeatherCard' style for all containers. Ensure text contrast is high (white text with shadow if needed).",
+    "5. CHARTS: Use Recharts for the 7-day temperature trend. Style the chart to be minimal: no grid lines, white stroke, custom glass tooltip.",
+    "6. RESPONSIVENESS: Use a mobile-first approach. Stack the layout on mobile, use a 2-column bento grid on tablet/desktop.",
+    "7. INTERACTION: Add hover effects to daily forecast cards. Click to expand for details (Humidity, UV, etc.).",
+    "8. SEARCH: Implement the search bar with a glass style, centered at the top.",
+    "9. DATA: Mock the OpenWeatherMap API response structure initially if API key is missing, but build the UI to handle real data structure.",
+    "10. ACCESSIBILITY: Ensure all interactive elements have 'data-testid' and proper aria-labels."
+  ],
+  "universal_guidelines": [
+    "Do not use generic solid backgrounds. Always use the weather-based background images.",
+    "Ensure all text is readable against the background. Use 'drop-shadow-md' on text if necessary.",
+    "Use 'backdrop-blur-xl' for the main cards to ensure content legibility.",
+    "Avoid standard browser scrollbars. Use a custom thin, transparent scrollbar for the hourly forecast list.",
+    "Make animations smooth and subtle. Do not over-animate."
+  ]
+}
