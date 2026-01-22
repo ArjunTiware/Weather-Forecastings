@@ -45,8 +45,8 @@ export default function TemperatureChart({ data }) {
         Temperature Trend
       </h3>
 
-      <div className="h-64">
-        <ResponsiveContainer width="100%" height="100%">
+      <div className="h-64 w-full">
+        <ResponsiveContainer width="100%" height="100%" minWidth={300} minHeight={200}>
           <LineChart data={chartData}>
             <XAxis
               dataKey="date"
