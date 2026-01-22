@@ -55,7 +55,7 @@ export default function DailyForecast({ data }) {
 
       <div className="space-y-3">
         {dailyForecasts.slice(0, 7).map((day, index) => (
-          <DayCard key={day.date} day={day} index={index} />
+          <DayCard key={`${day.date}-${index}`} day={day} index={index} />
         ))}
       </div>
     </motion.div>
