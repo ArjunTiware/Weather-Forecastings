@@ -256,7 +256,8 @@ def main():
         failed_tests = [test for test in tester.test_results if not test['success']]
         print("\nFailed tests:")
         for test in failed_tests:
-            print(f"  - {test['name']}: {test.get('error', f'Status {test.get('status_code')} != {test.get('expected_status')}'}")
+            error_msg = test.get('error', f"Status {test.get('status_code')} != {test.get('expected_status')}")
+            print(f"  - {test['name']}: {error_msg}")
         return 1
 
 if __name__ == "__main__":
